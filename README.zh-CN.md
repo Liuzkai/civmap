@@ -33,6 +33,9 @@
 
 </div>
 
+> [!NOTE]
+> 特别感谢原作者 [**Andrej Karpathy (@karpathy)**](https://github.com/karpathy) 创作并开源了 [**usaciv**](https://karpathy.ai/usaciv) 项目——正是他构建的零依赖 Canvas 2D 程序化六边形地图引擎与可复现公开数据管线，为 **CivMap** 与 **中国文明地图** 的诞生奠定了坚实基础。
+
 ---
 
 ## ✨ 核心特性
@@ -203,8 +206,17 @@ civmap/
 
 ---
 
-## 🙏 致谢与开源协议
+## 🙏 特别致谢
 
-- 本项目基于 **Andrej Karpathy** 开源的 [**usaciv**](https://github.com/karpathy) 项目架构与程序化绘景引擎构建，在此基础上由 [**Liuzkai**](https://liuzkai.github.io/) 抽象多国数据管线、补充完整 **中国文明地图** 数据与中文本地化界面，并整合为 **CivMap** 双图版本发布。
+谨向本项目依赖的原作者与公开数据社区致以诚挚感谢：
+
+- **原作者 — [Andrej Karpathy (@karpathy)](https://github.com/karpathy)**：衷心感谢他构思、开发并以 MIT 协议开源了原作 [**usaciv**](https://karpathy.ai/usaciv)。本项目直接继承并受益于他精巧的零依赖 Canvas 2D 程序化制图引擎、城市/顾问/专题图层交互界面以及仅依赖 Python 标准库的可复现数据管线架构，并在此基础上进一步抽象了多国家支持与完整的 **中国文明地图** 数据与中文本地化体验。
+- **公开数据发布方与开源社区**：感谢国家统计局、DataV、Natural Earth、NOAA、USGS、U.S. Census Bureau、BEA、BLS、EIA、WRI、UNESCO 等机构与开源地图社区持续提供高质量公开数据（每项数据的具体来源、网址与校验摘要均已收录在网页内置的 **年鉴（Almanac）** 中）。
+
+---
+
+## 📄 开源协议
+
+- 本仓库源代码采用 [**MIT License**](./LICENSE) 开源（同时保留原作者 `Andrej Karpathy` 对 `usaciv` 原始代码以及 `Liuzkai` 对 CivMap 与中国版扩展的版权声明）。
 - 地图中的所有图标、纹理与地形美术均由代码程序化生成，本项目与任何游戏发行商无隶属或背书关系。
-- 本项目源代码采用 [**MIT License**](./LICENSE) 开源协议发布（协议仅覆盖源代码；原始公开数据集遵循其各自发布方条款）。
+- 公开数据集分别遵循其各自原始发布方的使用条款与署名要求。

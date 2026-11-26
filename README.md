@@ -33,6 +33,9 @@
 
 </div>
 
+> [!NOTE]
+> Special thanks to [**Andrej Karpathy (@karpathy)**](https://github.com/karpathy), creator of the original [**usaciv**](https://karpathy.ai/usaciv) project — whose procedural Canvas 2D hex cartography engine and open-data pipeline made **CivMap** and the **China Edition** possible.
+
 ---
 
 ## ✨ Highlights
@@ -206,8 +209,17 @@ All data comes from public datasets requiring **no API keys**:
 
 ---
 
-## 🙏 Credits & License
+## 🙏 Acknowledgements
 
-- Built upon the original [**usaciv**](https://github.com/karpathy) architecture and procedural cartography engine created by **Andrej Karpathy**, extended with multi-country pipeline abstraction, full **China Edition** data & localization, dual-map switching, and **CivMap** packaging by [**Liuzkai**](https://liuzkai.github.io/).
-- Every map glyph, icon, and terrain texture is rendered procedurally in code; this project is not affiliated with or endorsed by any game publisher.
-- Released under the [**MIT License**](./LICENSE) (covers the source code; individual public datasets retain their respective publishers' terms).
+We extend our sincere gratitude to the original author and open-data communities:
+
+- **Original Creator — [Andrej Karpathy (@karpathy)](https://github.com/karpathy):** Huge thanks for imagining, building, and open-sourcing [**usaciv**](https://karpathy.ai/usaciv) under the MIT License. CivMap builds directly upon his elegant zero-dependency Canvas 2D procedural map renderer, interactive city/advisor/lens UI, and reproducible Python standard-library data pipeline, extending them with multi-country abstraction and the full **China Edition**.
+- **Open-Data Publishers:** Thanks to every public institution and open-data maintainer whose work powers the numbers behind the map — including the National Bureau of Statistics of China (NBS), DataV, Natural Earth, NOAA, USGS, U.S. Census Bureau, BEA, BLS, EIA, WRI, UNESCO, and more (full provenance is catalogued in the in-app **Almanac**).
+
+---
+
+## 📄 License
+
+- Code in this repository is released under the [**MIT License**](./LICENSE) (preserving copyright to Andrej Karpathy for the original `usaciv` codebase and Liuzkai for CivMap & China Edition extensions).
+- All terrain textures, icons, and banners are procedurally drawn in code; this project is not affiliated with or endorsed by any game publisher.
+- Public datasets retain the licenses and attribution terms of their respective publishers.
