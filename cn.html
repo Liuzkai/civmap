@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN" data-country="cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>中国文明地图 (CivMap) — 用真实数据绘制的中国策略地图</title>
+  <meta name="description" content="用4X策略游戏地图呈现真实的当代中国：六边形山河地形、城市产出横幅、能源矿产资源、交通基建、奇观与区县专题图层（数据全部来自公开权威发布）。">
+  <meta name="theme-color" content="#131e2a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%23a62424'/%3E%3Cpath fill='%23f8d84c' d='M32 14l4.9 11.3 12.2 1.1-9.3 8.1 2.8 12-10.6-6.4-10.6 6.4 2.8-12-9.3-8.1 12.2-1.1z'/%3E%3C/svg%3E">
+  <link rel="canonical" href="https://liuzkai.github.io/civmap/cn.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CivMap">
+  <meta property="og:title" content="中国文明地图 (CivMap) — 用真实数据绘制的中国策略地图">
+  <meta property="og:description" content="用4X策略游戏地图呈现真实的当代中国：六边形山河地形、城市产出横幅、能源矿产资源、奇观与区县专题图层。">
+  <meta property="og:url" content="https://liuzkai.github.io/civmap/cn.html">
+  <meta property="og:image" content="https://liuzkai.github.io/civmap/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="中国文明地图 (CivMap) — 用真实数据绘制的中国策略地图">
+  <meta name="twitter:description" content="用4X策略游戏地图呈现真实的当代中国：六边形山河地形、城市产出、能源矿产与专题图层。">
+  <meta name="twitter:image" content="https://liuzkai.github.io/civmap/og-image.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand" title="中国"><span class="brand-emblem" aria-hidden="true">★</span><span class="brand-text">中国</span></div>
+    <div id="yields" class="yields" aria-label="全国产出总览"></div>
+    <div class="spacer"></div>
+    <div class="search" role="search">
+      <span class="search-ic" aria-hidden="true"></span>
+      <input id="search-input" type="search" placeholder="搜索城市与省份" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="搜索城市与省份 (/ 或 Ctrl K)">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+    <div id="turn" class="turn"></div>
+    <div class="tb-buttons">
+      <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="分享当前视图" title="分享：复制链接或下载图片"></button>
+      <button id="btn-help" class="btn btn-icon" aria-label="键盘与鼠标帮助" title="帮助 (?)"></button>
+      <button id="btn-pedia" class="btn" aria-label="打开年鉴" title="指标含义与数据来源说明"></button>
+    </div>
+  </header>
+
+  <canvas id="map" role="img" aria-label="中国六边形策略地图"></canvas>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <aside id="city-panel" class="panel" hidden role="region" aria-label="详情面板"></aside>
+
+  <div id="lens-area">
+    <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="选择专题图层"></div>
+    <div id="legend" class="panel legend" hidden role="group" aria-label="图例"></div>
+    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="地图图层">
+      <button id="btn-res" class="lens-btn res-toggle" aria-pressed="true" aria-label="显示或隐藏资源图标 (R)" title="显示或隐藏地图资源 (R)" hidden></button>
+      <div id="lens-quick" class="lens-quick"></div>
+      <button id="btn-lenses" class="lens-btn lens-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="lens-picker"></button>
+    </div>
+  </div>
+
+  <div id="minimap-wrap" class="panel"><canvas id="minimap" aria-label="小地图：点击跳转" role="img"></canvas></div>
+  <button id="btn-minimap" class="panel minimap-toggle" aria-pressed="false" aria-controls="minimap-wrap" aria-label="显示小地图"></button>
+
+  <div id="search-results" class="panel search-results" role="listbox" aria-label="搜索结果" hidden></div>
+  <div id="share-pop" class="panel share-pop" role="dialog" aria-label="分享" hidden></div>
+  <div id="yield-report" class="panel yield-report" role="dialog" aria-label="全国报告" tabindex="-1" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="pedia" class="modal" hidden>
+    <div class="modal-card panel" role="dialog" aria-modal="true" aria-label="数据年鉴">
+      <button class="close icon-btn" data-close aria-label="关闭年鉴">✕</button>
+      <nav id="pedia-nav" aria-label="年鉴目录"></nav>
+      <article id="pedia-body"></article>
+    </div>
+  </div>
+
+  <div id="help" class="modal" hidden>
+    <div class="help-card panel" role="dialog" aria-modal="true" aria-labelledby="help-title"></div>
+  </div>
+
+  <div id="loading">正在测绘山河…</div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
